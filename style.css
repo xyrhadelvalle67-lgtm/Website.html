@@ -1,0 +1,1064 @@
+/* =========================================================
+   BASE
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-image: url("pompompurin-8k-3840x2160-26123 (1).jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+main {
+  width: 100%;
+  padding: 0 15px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.title-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background-color: #fff6b3;
+  border: 4px solid #6b3a1e;
+  border-radius: 24px;
+  width: 1300px;
+  max-width: 100%;
+  margin: 15px auto;
+  padding: 12px 20px;
+  text-align: left;
+  box-shadow: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-box h1 {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  color: #e07f95;
+}
+
+.title-box nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.title-box nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: #222;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.title-box nav a:hover {
+  background: none;
+  transform: translateY(-3px);
+}
+
+.logo,
+.icon {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #f6c9a8;
+  border: 2px solid #6b3a1e;
+}
+
+/* =========================================================
+   BIG CREAM BOX (about / home page)
+   ========================================================= */
+.info-box {
+  background-color: #fffbce;
+  border: 4px solid #6b3a1e;
+  width: 1300px;
+  max-width: 100%;
+  min-height: 650px;
+  height: auto;
+  margin: 15px auto 20px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.info-box img {
+  display: block;
+  margin: 0 auto 15px;
+  border-radius: 10px;
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 3px dashed #79452d;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 0;
+}
+
+.profile {
+  text-align: center;
+  min-width: 190px;
+}
+
+.profile img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto;
+}
+
+.profile h4 {
+  color: #d98c65;
+  margin-top: 5px;
+}
+
+.intro-text {
+  flex: 1;
+  margin-top: -25px;
+  min-width: 0;
+}
+
+.intro-text p {
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 22px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.quote {
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 15px;
+  margin-left: 0;
+}
+
+/* =========================================================
+   PROFILE PAGE  (grid layout: nothing can overlap)
+   Only applies to an .info-box that contains .profile-container
+   ========================================================= */
+.info-box:has(.profile-container) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 25px;
+  row-gap: 20px;
+  align-items: start;
+  align-content: start;
+}
+
+/* top left: photo + details */
+.profile-container {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  border: 4px dashed #79452d;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 0;
+}
+
+.profile-text {
+  min-width: 0;
+}
+
+.profile-text p {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 20px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0 0 0 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* top right: education */
+.educationalbackground-container {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  border: 4px dashed #79452d;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 0;
+}
+
+.education-text p {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 20px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0 0 0 20px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* small title pill: sits above the big paragraph */
+.personaltitle-container {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: auto;
+  border: 4px solid #79452d;
+  border-radius: 20px;
+  padding: 6px 25px;
+  margin: 0;
+}
+
+.quote-text {
+  color: #e8a93f;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  text-align: left;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.quote-text p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* big paragraph box */
+.personal-container {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  border: 4px dashed #79452d;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 0;
+}
+
+.personal-text p {
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 20px;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0 0 0 20px;
+  font-weight: 100;
+  letter-spacing: -1px;
+}
+
+/* "Interesting fact" link */
+.fact-link {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 10px 0 0;
+  font-family: 'Fredoka', 'Love Ya Like A Sister', cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e07a9a;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.fact-link:hover {
+  color: #c95a80;
+  transform: scale(1.04);
+}
+
+@media (max-width: 900px) {
+  .info-box:has(.profile-container) {
+    grid-template-columns: 1fr;
+  }
+  .profile-container,
+  .educationalbackground-container {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .personaltitle-container,
+  .personal-container,
+  .fact-link {
+    grid-row: auto;
+  }
+}
+
+/* =========================================================
+   HOBBIES
+   ========================================================= */
+.main-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  background-color: #fffbce;
+  border: 4px solid #6b3a1e;
+  width: 1300px;
+  max-width: 100%;
+  min-height: 650px;
+  margin: 15px auto 20px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hobby-box {
+  width: 380px;
+  padding: 20px;
+  border: 4px dashed #6b3e26;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.hobby-box .hobby-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.hobby-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-family: 'Love Ya Like A Sister', cursive;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hobby-title:hover {
+  transform: scale(1.05);
+}
+
+.hobby-title p {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.hobby-title:hover p {
+  color: #e07a9a;
+}
+
+.hobby-icon {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   GALLERY / FAVORITES / GOALS / CONTACT: single-column pages
+   ========================================================= */
+.main-box.gallery-page,
+.main-box.goals-page,
+.main-box.contact-page {
+  display: block;
+  padding: 30px;
+}
+
+/* Tabs */
+.gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 235px;
+  height: 65px;
+  padding: 0;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Fredoka', 'Love Ya Like A Sister', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #3b4a12;
+  background: transparent;
+  border: 4px dashed #6b3a1e;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.tab-btn:hover {
+  transform: scale(1.05);
+}
+
+.tab-btn.active {
+  background: #fff0a8;
+}
+
+/* Dashed photo box */
+.gallery-box {
+  display: block;
+  padding: 20px 25px 25px;
+  border: 4px dashed #6b3a1e;
+  border-radius: 30px;
+}
+
+.gallery-box h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  color: #3b4a12;
+  font-family: 'Love Ya Like A Sister', cursive;
+}
+
+.center-title {
+  text-align: center;
+}
+
+/* Masonry collage */
+.masonry {
+  column-count: 5;
+  column-gap: 10px;
+}
+
+.masonry img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.masonry img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgb(255, 251, 141);
+  filter: brightness(1.05);
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   FAVORITES: FOOD
+   ========================================================= */
+.fav-tabs {
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.fav-tabs .tab-btn {
+  flex: 1;
+  width: auto;
+  height: 50px;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.fav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 175px;
+  padding: 10px 15px 15px;
+  border: 4px solid #6b3a1e;
+  border-radius: 20px;
+  overflow: visible;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fav-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(107, 58, 30, 0.35);
+}
+
+.fav-card h3 {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  font-family: 'Fredoka', 'Love Ya Like A Sister', cursive;
+  font-size: 1.15rem;
+}
+
+.fav-card img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 0;
+  margin: auto 0;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.fav-card img:hover {
+  transform: rotate(-5deg) scale(1.1);
+}
+
+/* =========================================================
+   FAVORITES: SONGS + MOVIES
+   ========================================================= */
+.song-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.song-card {
+  display: flex;
+  flex-direction: column;
+  width: 230px;
+  padding: 14px 14px 12px;
+  border: 4px solid #6b3a1e;
+  border-radius: 20px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(107, 58, 30, 0.35);
+}
+
+.song-card a,
+.song-card a:hover,
+.song-card a:visited {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.song-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.song-card p {
+  margin: 10px 0 0;
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #3b4a12;
+  text-decoration: none;
+}
+
+.song-card a:hover p {
+  color: #e07a9a;
+}
+
+/* movies: tall posters */
+.song-card.movie-card {
+  width: 250px;
+}
+
+.song-card.movie-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.song-card.movie-card p {
+  margin: auto 0;
+  padding-top: 10px;
+  font-size: 1.3rem;
+}
+
+/* =========================================================
+   FAVORITES: COLORS
+   ========================================================= */
+.color-section {
+  text-align: center;
+}
+
+.color-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 90px;
+}
+
+.color-item {
+  position: relative;
+  width: 250px;
+}
+
+.color-row .color-item img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.color-item:hover img {
+  transform: scale(1.08);
+}
+
+.color-text {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 1;
+  transform: translate(-50%, 0);
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 3rem;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.color-item:hover .color-text {
+  transform: translate(-200%, -200%);
+  opacity: 1;
+}
+
+.glow-yellow:hover img {
+  filter: grayscale(0%) drop-shadow(0 0 10px #ffd900) drop-shadow(0 0 22px #ffd900);
+}
+.glow-yellow .color-text {
+  color: #f5c400;
+  text-shadow: 0 0 10px #ffd900;
+}
+
+.glow-pink:hover img {
+  filter: grayscale(0%) drop-shadow(0 0 10px #ff5fc8) drop-shadow(0 0 22px #ff5fc8);
+}
+.glow-pink .color-text {
+  color: #ff5fc8;
+  text-shadow: 0 0 10px #ff5fc8;
+}
+
+.glow-purple:hover img {
+  filter: grayscale(0%) drop-shadow(0 0 10px #b25cff) drop-shadow(0 0 22px #b25cff);
+}
+.glow-purple .color-text {
+  color: #a24dff;
+  text-shadow: 0 0 10px #b25cff;
+}
+
+/* =========================================================
+   FAVORITES: PEOPLE (glitter burst)
+   ========================================================= */
+.people-photo {
+  text-align: center;
+}
+
+.glitter-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 850px;
+  width: 100%;
+}
+
+.glitter-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.glitter-wrap:hover img {
+  transform: scale(1.02);
+  filter: drop-shadow(0 6px 10px rgba(107, 58, 30, 0.4));
+}
+
+.glitter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--c);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.glitter.round {
+  width: 10px;
+  height: 10px;
+  clip-path: none;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--c);
+}
+
+.glitter-wrap:hover .glitter {
+  animation: burst 1s ease-out;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3) rotate(60deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.6) rotate(360deg);
+  }
+}
+
+/* =========================================================
+   GOALS
+   ========================================================= */
+.goals-box {
+  padding: 20px 25px 25px;
+  border: 4px dashed #6b3a1e;
+  border-radius: 30px;
+}
+
+.goals-text {
+  margin: 0 0 25px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #1f1a14;
+}
+
+.goals-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.goals-photo img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 18px rgba(107, 58, 30, 0.4);
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-intro {
+  margin: 0 0 25px;
+  max-width: 700px;
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #d9946a;
+}
+
+.contact-box {
+  display: inline-block;
+  min-width: 420px;
+  padding: 22px 30px 26px;
+  border: 4px dashed #6b3a1e;
+  border-radius: 30px;
+}
+
+.contact-box h2 {
+  margin: 0 0 14px;
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 1.8rem;
+  color: #3b4a12;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #3b4a12;
+  font-family: 'Love Ya Like A Sister', cursive;
+  font-size: 1.3rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.contact-row:hover {
+  background: #fff0a8;
+  transform: translateX(6px);
+}
+
+.contact-icon {
+  font-size: 1.6rem;
+}
+
+/* =========================================================
+   GLITTER OVER THE WHOLE WEBSITE
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 6% 10%,  #ffd900 0 3px, transparent 4px),
+    radial-gradient(circle at 15% 40%, #ff5fc8 0 2px, transparent 3px),
+    radial-gradient(circle at 9% 78%,  #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 24% 22%, #b25cff 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 90%, #ffd900 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 8%,  #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 46% 55%, #ff5fc8 0 3px, transparent 4px),
+    radial-gradient(circle at 55% 30%, #ffd900 0 3px, transparent 4px),
+    radial-gradient(circle at 62% 84%, #b25cff 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 12%, #ff5fc8 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 62%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 35%, #ffd900 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 88%, #b25cff 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 18%, #ff5fc8 0 2px, transparent 3px);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+  animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -500px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 500px);
+  z-index: 51;
+  pointer-events: none;
+  background-size: 500px 500px;
+  background-image:
+    radial-gradient(circle at 10% 15%, #ffd900 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 60%, #ff5fc8 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 30%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 80%, #b25cff 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 40%, #ffd900 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 90%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 95% 10%, #ff5fc8 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 5%,  #b25cff 0 2px, transparent 3px);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+  animation: fall 14s linear infinite;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+@keyframes fall {
+  to { transform: translateY(500px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { animation: none; }
+}
+
+/* =========================================================
+   RESPONSIVE (keep at the bottom)
+   ========================================================= */
+@media (max-width: 900px) {
+  .masonry { column-count: 3; }
+  .fav-grid { grid-template-columns: repeat(2, 1fr); }
+  .fav-tabs { flex-wrap: wrap; }
+  .fav-tabs .tab-btn { flex: 1 1 40%; }
+}
+
+@media (max-width: 700px) {
+  .color-row { flex-direction: column; align-items: center; }
+  .glitter { display: none; }
+}
+
+@media (max-width: 600px) {
+  .title-box h1 { font-size: 1.6rem; }
+  .title-box nav { flex-direction: column; align-items: center; }
+  body { background-attachment: scroll; }
+
+  .masonry { column-count: 2; }
+  .tab-btn { width: 45%; font-size: 1.2rem; }
+  .fav-grid { grid-template-columns: 1fr; }
+  .contact-box { min-width: 0; width: 100%; }
+}
+
+
+.facts-stage {
+  position: relative;
+  width: 100%;
+  max-width: 900px;          /* make this smaller to shrink the box */
+  margin: 0 auto;            /* keeps it centered */
+  aspect-ratio: 16 / 11;
+  border: 4px dashed #6b3a1e;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+/* every animal and the main photo */
+.fact-img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: auto;
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+
+/* animals jump a little on hover */
+.fact-img:hover {
+  transform: translate(-50%, -56%) rotate(var(--r, 0deg)) scale(1.1);
+  filter: drop-shadow(0 8px 10px rgba(107, 58, 30, 0.45));
+  z-index: 5;
+}
+
+/* the main photo stays behind the animals */
+.fact-img.main {
+  z-index: 0;
+}
+.fact-img.main:hover {
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+
+/* yellow cloud speech bubbles */
+.bubble {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  margin: 0;
+  padding: 3% 2%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.65rem, 1.5vw, 1.2rem);
+  line-height: 1.25;
+  color: #6b3a1e;
+  background: #fff3a0;
+  border-radius: 50%;
+  box-shadow: 4px 5px 0 #d8d8d8;
+  z-index: 3;
+}
+
+.bubble.small {
+  font-size: clamp(0.55rem, 1.2vw, 1rem);
+}
+
+
+.back-link {
+  display: block;
+  width: fit-content;
+  margin: 20px 0 0;
+  font-family: 'Fredoka', 'Love Ya Like A Sister', cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e07a9a;
+  text-decoration: underline;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #c95a80;
+  transform: scale(1.04);
+}
+
+.facts-stage {
+  aspect-ratio: 16 / 11;
+}
+
+.main-box.facts-page {
+  display: block;
+  padding: 25px;
+}
+
+.facts-stage {
+  aspect-ratio: 16 / 11;
+}
+
+
+.home-duck {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.info-box .home-duck img {
+  width: 100%;
+  max-width: 260px;              /* change this to make the duck bigger or smaller */
+  height: auto;                  /* never cropped */
+  display: inline-block;
+  margin: 0;
+  border-radius: 0;              /* cancels the rounded corners from .info-box img */
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.info-box .home-duck img:hover {
+  transform: scale(1.08) rotate(-4deg);
+  filter: drop-shadow(0 0 10px #ffd900) drop-shadow(0 0 22px #ffd900);   /* yellow glow like your colors page */
+}
